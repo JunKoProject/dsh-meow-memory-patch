@@ -25,13 +25,13 @@ Patch set for [meow-memory](https://github.com/Phant0Meow/dsh-meow-memory), appl
 
 在你的 DSH profile 目录（例如 `E:\DSH ME\profiles\desktop`）里：
 
-1. 把 `patches/meow-memory@0.33.3.patch` 复制到 profile 的 `patches/` 目录下。
+1. 把 `patches/meow-memory@0.33.6.patch`（对应 meow-memory 0.33.6）复制到 profile 的 `patches/` 目录下。
 
 2. 在 profile 的 `pnpm-workspace.yaml` 末尾加上（pnpm 12 把 patch 声明放在这里；pnpm 11 及更早放在 `package.json` 的 `pnpm.patchedDependencies`）：
 
 ```yaml
 patchedDependencies:
-  meow-memory@0.33.3: patches/meow-memory@0.33.3.patch
+  meow-memory@0.33.6: patches/meow-memory@0.33.6.patch
 ```
 
 3. 安装：
@@ -55,9 +55,16 @@ grep -c 'hitTopK: 4' node_modules/meow-memory/lib/index.js          # 应该是 
 
 | 补丁 | 对应 meow-memory 版本 | 状态 |
 |---|---|---|
-| `meow-memory@0.33.3.patch` | 0.33.3 | 已验证：`pnpm install` 后自动应用，运行时 `hitTopK=4` |
+| `meow-memory@0.33.6.patch` | 0.33.6 | 已验证：`git apply --check` 通过，`pnpm install` 后自动应用，`core-memory-patch` ×4 / `hitTopK: 4` ×2 |
+| `meow-memory@0.33.3.patch` | 0.33.3 | 历史版本，保留供回退 |
 
 上游出新版本时，这个 patch 大概率会冲突（行号变了）。冲突是好事，说明该重新看一遍这些改动上游有没有收。
+
+### 0.33.6 上的适配说明
+
+0.33.3 → 0.33.6 上游改了 `keywordHitScore` 的匹配闸门：文档带 keywords 时，要求 `kwHit >= 2 || anyLong`（原来只要有一个 ≥3 字的词命中就算 strong single）。这四行补丁在 0.33.6 上**全部干净应用，没有冲突**——只有行号平移（`hitTopK` 两处各偏移十几二十行，`hitTopK` 的 zod/resolveConfig 两处偏移六十多行）。
+
+要注意的副作用：新闸门更严，`project` 层命中也会跟着收紧——单靠一个短词已经唤不起 project 条目了，得命中两个关键词或一个三字以上的词。这是上游行为，不是补丁带来的；如果发现项目记忆召回变少，先看是不是这一条。
 
 ---
 
