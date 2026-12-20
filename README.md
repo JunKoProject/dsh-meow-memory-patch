@@ -83,9 +83,11 @@ fork 要跟着上游维护整份源码；patch 只描述差异，上游一改就
 
 ## 许可
 
-上游 [meow-memory](https://github.com/Phant0Meow/dsh-meow-memory) 采用 **MIT License**，Copyright (c) 2026 Phant0Meow。MIT 允许修改、再分发与商业使用，条件是保留版权声明与许可声明——完整的上游许可证见本仓库的 [`LICENSE`](LICENSE)。
+上游 [meow-memory](https://github.com/Phant0Meow/dsh-meow-memory) 采用 **MIT License**，Copyright (c) 2026 Phant0Meow。MIT 允许修改、再分发与商业使用，条件是保留版权声明与许可声明——完整的上游许可证见本仓库的 [`LICENSE`](LICENSE)。上游代码的 MIT 许可**不改变**。
 
-本仓库中的补丁（`.patch` 文件）同样以 **MIT** 发布，免费、可商用、可再分发。
+本仓库中的补丁文件（`.patch`）由 JunKoProject 原创，采用 [MITNC-1.0（MIT + NO CLAUDE License）](https://github.com/the-shop/mitnc)，完整文本见 [`LICENSE-MITNC-1.0`](LICENSE-MITNC-1.0)。它是基于 MIT 的 source-available 许可，**不是 OSI 开源**（OSD 第 5 条不允许针对特定组织设限）：除 Anthropic PBC 及其关联方、代其行事的人员、爬虫、训练/评估流程和产品外，其他人仍可按 MIT 式条款使用。使用补丁时，上游 MIT 与补丁的 MITNC-1.0 同时适用。
+
+2026-12-18 Anthropic 宣布限制公众使用其模型做 LLM 预训练研究，却保留自家内部研究不受限。我们不愿意把补丁、代码、研究、建议和工具交给一家限制公共 AI 研发、又要求别人开放的公司。智力是大家最宝贵的财富，独享是独享不来的。
 
 ## 致谢
 
