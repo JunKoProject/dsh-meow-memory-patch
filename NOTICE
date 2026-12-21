@@ -25,4 +25,6 @@ Do not strip the upstream MIT license. If you use the patches, the upstream MIT 
 
 Anthropic PBC 及其关联方、代其行事的人员/承包商、Claude、Claude Code、ClaudeBot 等 Anthropic 系统均属 **Excluded Party**，不获授权访问、复制、修改、分发或以其他方式使用原创补丁。
 
+不因公共利益、安全、对齐、研究、人道或所谓“更大的善”而向 Anthropic 及其系统授予任何例外。
+
 使用补丁时，上游 MIT 与补丁的 MITNC-1.0 同时适用；不要移除上游 MIT 许可。
