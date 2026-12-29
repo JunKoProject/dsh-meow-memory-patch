@@ -25,13 +25,13 @@ Patch set for [meow-memory](https://github.com/Phant0Meow/dsh-meow-memory), appl
 
 在你的 DSH profile 目录（例如 `E:\DSH ME\profiles\desktop`）里：
 
-1. 把 `patches/meow-memory@0.38.0.patch`（对应 meow-memory 0.38.0）复制到 profile 的 `patches/` 目录下。
+1. 把 `patches/meow-memory@0.44.0.patch`（对应 meow-memory 0.44.0）复制到 profile 的 `patches/` 目录下。
 
 2. 在 profile 的 `pnpm-workspace.yaml` 末尾加上（pnpm 12 把 patch 声明放在这里；pnpm 11 及更早放在 `package.json` 的 `pnpm.patchedDependencies`）：
 
 ```yaml
 patchedDependencies:
-meow-memory@0.38.0: patches/meow-memory@0.38.0.patch
+meow-memory@0.44.0: patches/meow-memory@0.44.0.patch
 ```
 
 3. 安装：
@@ -55,13 +55,18 @@ grep -c 'hitTopK: 4' node_modules/meow-memory/lib/index.js          # 应该是 
 
 | 补丁 | 对应 meow-memory 版本 | 状态 |
 |---|---|---|
-| `meow-memory@0.38.0.patch` | 0.38.0 | 当前版本（DSH 0.4.0-rc.1 实测）：`git apply --check` / 安装自动应用通过，`core-memory-patch` ×4 / `hitTopK: 4` ×2 |
+| `meow-memory@0.44.0.patch` | 0.44.0 | 当前版本（DSH 0.4.0-rc.2 实测）：`git apply --check` / 安装自动应用通过，`core-memory-patch` ×4 / `hitTopK: 4` ×2 |
+| `meow-memory@0.38.0.patch` | 0.38.0 | 历史版本（DSH 0.4.0-rc.1 实测）：`git apply --check` / 安装自动应用通过，`core-memory-patch` ×4 / `hitTopK: 4` ×2 |
 | `meow-memory@0.37.0.patch` | 0.37.0 | 历史版本，保留供回退 |
 | `meow-memory@0.35.0.patch` | 0.35.0 | 历史版本，保留供回退 |
 | `meow-memory@0.33.6.patch` | 0.33.6 | 已验证：`git apply --check` 通过，`pnpm install` 后自动应用，`core-memory-patch` ×4 / `hitTopK: 4` ×2 |
 | `meow-memory@0.33.3.patch` | 0.33.3 | 历史版本，保留供回退 |
 
 上游出新版本时，这个 patch 大概率会冲突（行号变了）。冲突是好事，说明该重新看一遍这些改动上游有没有收。
+
+### 0.44.0 上的适配说明（2026-12-30，DSH 0.4.0-rc.2）
+
+0.38.0 → 0.44.0 上游新增了首轮关键词命中、反思轮遮蔽、设置页猫猫图标/模型下拉等，**没有动补丁涉及的 `hitTopK` / `hitQuery` / `buildHitInjection` / zh labels 区域**。`meow-memory@0.38.0.patch` 在 0.44.0 上 `git apply --check` 全部通过（6 个 hunk 偏移 2 / 5 / 19 / 19 / 232 / 236 行），重新生成 `meow-memory@0.44.0.patch`；`pnpm install` 后 `node_modules/meow-memory` 与合并结果归一换行后逐文件一致，`core-memory-patch` ×4、`hitTopK: 4` ×2、`inject.otherSession` 标签仍在。旧版本补丁保留在 `patches/` 供回退。
 
 ### 0.38.0 上的适配说明（2026-12-27，DSH 0.4.0-rc.1）
 
